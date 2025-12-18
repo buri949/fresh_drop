@@ -60,7 +60,7 @@ body {
     /* Fixed size as requested */
     width: 250px;
     height: 150px;
-    background: url('image/제철표시.png') no-repeat center center;
+    background: url('image/seasonal_mark.png') no-repeat center center;
     background-size: contain;
     /* No shadow or border since using image */
     box-shadow: none;
@@ -312,7 +312,7 @@ body {
     position: absolute;
     width: 680px;
     height: 200px;
-    background: url('image/타이틀5.png') no-repeat center center;
+    background: url('image/title5.png') no-repeat center center;
     background-size: contain;
     box-shadow: none;
     padding: 0;
@@ -348,7 +348,7 @@ body {
     position: absolute;
     width: 100px;
     height: 100px;
-    background: url('image/금년.png') no-repeat center center;
+    background: url('image/this_year.png') no-repeat center center;
     background-size: contain;
     box-shadow: none;
     padding: 0;
@@ -363,7 +363,7 @@ body {
     position: absolute;
     width: 100px;
     height: 100px;
-    background: url('image/내년.png') no-repeat center center;
+    background: url('image/next_year.png') no-repeat center center;
     background-size: contain;
     box-shadow: none;
     padding: 0;
@@ -395,7 +395,7 @@ body {
     position: absolute;
     width: 350px;
     height: 1200px;
-    background: url('image/본문.png') no-repeat center center;
+    background: url('image/body_text.png') no-repeat center center;
     background-size: contain;
     box-shadow: none;
     padding: 0;
@@ -409,7 +409,7 @@ body {
     position: absolute;
     width: 350px;
     height: 1200px;
-    background: url('image/한해.png') no-repeat center center;
+    background: url('image/one_year.png') no-repeat center center;
     background-size: contain;
     box-shadow: none;
     padding: 0;
@@ -423,7 +423,7 @@ body {
     position: absolute;
     width: 400px;
     height: 1200px;
-    background: url('image/타이틀5.png') no-repeat center center;
+    background: url('image/title5.png') no-repeat center center;
     background-size: contain;
     box-shadow: none;
     padding: 0;
@@ -437,7 +437,7 @@ body {
     position: absolute;
     width: 80px;
     height: 200px;
-    background: url('image/살자1.png') no-repeat center center;
+    background: url('image/live1.png') no-repeat center center;
     background-size: contain;
     box-shadow: none;
     padding: 0;
@@ -451,7 +451,7 @@ body {
     position: absolute;
     width: 200px;
     height: 200px;
-    background: url('image/살자2.png') no-repeat center center;
+    background: url('image/live2.png') no-repeat center center;
     background-size: contain;
     box-shadow: none;
     padding: 0;

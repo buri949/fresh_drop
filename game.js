@@ -16,25 +16,25 @@ let particles = [];
 
 // --- Assets ---
 const fruitData = {
-    'kiwi': { name: '키위', src: 'image/키위.png', seasons: [10, 11, 12] },
-    'tangerine': { name: '귤', src: 'image/귤.png', seasons: [1, 2, 3, 4] },
-    'tomato': { name: '토마토', src: 'image/토마토.png', seasons: [5, 6, 7, 8, 9] },
-    'peach': { name: '복숭아', src: 'image/복숭아.png', seasons: [6, 7, 8] },
-    'plum': { name: '자두', src: 'image/자두.png', seasons: [7, 8] },
-    'watermelon': { name: '수박', src: 'image/수박.png', seasons: [6, 7, 8] },
-    'fig': { name: '무화과', src: 'image/무화과.png', seasons: [9] },
-    'grape': { name: '포도', src: 'image/포도.png', seasons: [9, 10] },
-    'persimmon': { name: '감', src: 'image/감.png', seasons: [10, 11, 12, 1] },
-    'strawberry': { name: '딸기', src: 'image/딸기.png', seasons: [12, 1, 2, 3, 4, 5] }
+    'kiwi': { name: '키위', src: 'image/kiwi.png', seasons: [10, 11, 12] },
+    'tangerine': { name: '귤', src: 'image/tangerine.png', seasons: [1, 2, 3, 4] },
+    'tomato': { name: '토마토', src: 'image/tomato.png', seasons: [5, 6, 7, 8, 9] },
+    'peach': { name: '복숭아', src: 'image/peach.png', seasons: [6, 7, 8] },
+    'plum': { name: '자두', src: 'image/plum.png', seasons: [7, 8] },
+    'watermelon': { name: '수박', src: 'image/watermelon.png', seasons: [6, 7, 8] },
+    'fig': { name: '무화과', src: 'image/fig.png', seasons: [9] },
+    'grape': { name: '포도', src: 'image/grape.png', seasons: [9, 10] },
+    'persimmon': { name: '감', src: 'image/persimmon.png', seasons: [10, 11, 12, 1] },
+    'strawberry': { name: '딸기', src: 'image/strawberry.png', seasons: [12, 1, 2, 3, 4, 5] }
 };
 const fruitKeys = Object.keys(fruitData);
 
 // --- Particles ---
 const particleData = {
-    'snow': { src: 'image/눈.png' },
-    'flower': { src: 'image/꽃.png' },
-    'leaf': { src: 'image/잎.png' },
-    'autumn': { src: 'image/낙엽.png' }
+    'snow': { src: 'image/snow.png' },
+    'flower': { src: 'image/flower.png' },
+    'leaf': { src: 'image/leaf.png' },
+    'autumn': { src: 'image/autumn_leaf.png' }
 };
 const particleKeys = Object.keys(particleData);
 
