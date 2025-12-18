@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresh Drop</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gamja+Flower&family=Jua&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="main-container">
+        <!-- LEFT: Game Area -->
+        <div id="left-panel">
+            <div id="game-container">
+                <div id="ui-layer">
+                    <div id="season-info">
+                        <p id="season-title">1</p>
+                        <div id="seasonal-fruit-icons"></div>
+                    </div>
+                </div>
+
+                <!-- Game World -->
+                <div id="game-area">
+                    <img id="basket" src="image/basket_3.png" alt="Basket">
+                    <!-- Fruits will be spawned here via JS -->
+                </div>
+
+                <!-- Start Screen -->
+                <div id="start-screen" class="overlay">
+                    <div class="title"></div>
+                    <p>좌우 화살표 키로 바구니를 움직여<br>과일을 담자!</p>
+                    <div id="start-btn" class="tyear"></div>
+                    <div class="basfull"></div>
+                </div>
+
+                <!-- Year End Screen -->
+                <div id="end-screen" class="overlay hidden">
+                    <div class="che falling"></div>
+                    <div class="cher falling"></div>
+                    <div class="stitle"></div>
+                    <div class="extext"></div>
+                    <div class="year"></div>
+                    <div id="restart-btn" class="nyear"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: Table & Results -->
+        <div id="right-panel">
+            <div id="plate-section">
+                <img id="plate-bg" src="image/plate.png" alt="Plate">
+                <canvas id="plate-canvas"></canvas>
+                <img id="plate-snapshot" class="hidden" src="" alt="Plate Snapshot">
+
+            </div>
+
+            <div id="stats-control-section">
+                <input type="text" id="player-name" placeholder="이름 (종료 후 기록)" disabled maxlength="8" value="Player">
+                <div id="score-display">score : 0</div>
+                <button id="record-btn" disabled>찰칵!</button>
+            </div>
+
+            <div id="leaderboard-section">
+                <div id="rank-list">
+                    <!-- Leaderboard items -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+
+</html>

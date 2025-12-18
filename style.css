@@ -1,0 +1,564 @@
+@font-face {
+    font-family: 'HeitzWide-Regular';
+    src: url('image/galmuri14.ttf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'HeitzWide-Regular', sans-serif;
+}
+
+#main-container {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+}
+
+/* LEFT PANEL: Game */
+#left-panel {
+    flex: 7;
+    /* 70% */
+    position: relative;
+    height: 100%;
+    border-right: 5px dotted #6ac4f0;
+}
+
+#game-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, #ffffff, #6ac4f0);
+    overflow: hidden;
+}
+
+/* UI within Game */
+#ui-layer {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    pointer-events: none;
+    z-index: 10;
+}
+
+
+
+#season-info {
+    position: absolute;
+    top: 0;
+    right: 0;
+    /* Fixed size as requested */
+    width: 250px;
+    height: 150px;
+    background: url('image/제철표시.png') no-repeat center center;
+    background-size: contain;
+    /* No shadow or border since using image */
+    box-shadow: none;
+    border-radius: 0;
+    padding: 0;
+    /* Content padding handled by children positioning */
+    z-index: 5;
+}
+
+#season-title {
+    position: absolute;
+    bottom: 77px;
+    /* Adjust based on image text area */
+    right: 165px;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    font-size: 2rem;
+    color: #4f4543;
+}
+
+#seasonal-fruit-icons {
+    position: absolute;
+    bottom: 45px;
+    /* Place icons at bottom area */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+
+
+
+
+#seasonal-fruit-icons img {
+    width: 40px;
+    /* Slightly smaller for split screen */
+    height: 40px;
+    object-fit: contain;
+}
+
+/* Game Objects */
+#game-area {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#basket {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 240px;
+    height: auto;
+    z-index: 5;
+}
+
+.fruit {
+    position: absolute;
+    top: -100px;
+    width: 60px;
+    height: auto;
+    z-index: 4;
+}
+
+/* RIGHT PANEL: Table & Stats */
+#right-panel {
+    flex: 3;
+    /* 30% */
+    position: relative;
+    background: url('image/wood.png') no-repeat center center;
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    /* Allow scrolling on small screens */
+}
+
+#plate-section {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    aspect-ratio: 1;
+    /* Square */
+    margin-bottom: 20px;
+}
+
+#plate-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+#plate-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    /* Same as bg if needed, or just fits */
+}
+
+#plate-fruits {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    /* Just for display */
+}
+
+.plate-fruit {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    /* Transformation will be set by JS */
+}
+
+#stats-section {
+    text-align: center;
+    margin-bottom: 20px;
+    background: rgba(255, 255, 255, 0.6);
+    padding: 20px;
+    border-radius: 15px;
+    width: 70%;
+}
+
+#stats-section h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #666;
+}
+
+#score-display {
+    font-size: 3rem;
+    color: #6ac4f0;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+#leaderboard-section {
+    width: 70%;
+    background: #fff;
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    flex-grow: 1;
+    /* Take up remaining space */
+    display: flex;
+    flex-direction: column;
+}
+
+
+#rank-list {
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+.rank-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 1px dotted #6ac4f0;
+    font-size: 1rem;
+}
+
+.rank-item.top {
+    font-weight: bold;
+    color: #6ac4f0;
+}
+
+/* Controls */
+#control-section {
+    width: 70%;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#input-group {
+    display: flex;
+    gap: 10px;
+}
+
+#player-name {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid #f0f8ff;
+    border-radius: 10px;
+    font-family: 'Galmuri14', sans-serif;
+    outline: none;
+}
+
+#player-name:disabled {
+    background: #f0f0f0;
+    color: #888;
+}
+
+#record-btn {
+    padding: 0 20px;
+    background: #6ac4f0;
+    font-size: 1rem;
+}
+
+#record-btn:disabled {
+    background: #ccc;
+    transform: none;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+
+/* Overlays */
+.overlay {
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: aliceblue;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+}
+
+.overlay.hidden {
+    display: none;
+}
+
+.overlay .title {
+    top: 26%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    position: absolute;
+    width: 680px;
+    height: 200px;
+    background: url('image/타이틀5.png') no-repeat center center;
+    background-size: contain;
+    box-shadow: none;
+    padding: 0;
+    z-index: 5;
+}
+
+.overlay .basfull {
+    top: 92%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    position: absolute;
+    width: 1300px;
+    height: 1000px;
+    background: url('image/basket4.png') no-repeat center center;
+    background-size: contain;
+    box-shadow: none;
+    padding: 0;
+    z-index: 5;
+}
+
+.overlay p {
+    font-size: 15px;
+    font-family: 'galmuri14', sans-serif;
+    margin-bottom: 110px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.overlay .tyear {
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: url('image/금년.png') no-repeat center center;
+    background-size: contain;
+    box-shadow: none;
+    padding: 0;
+    z-index: 30;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.overlay .nyear {
+    top: 90%;
+    left: 90%;
+    transform: translate(-50%, -50%);
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: url('image/내년.png') no-repeat center center;
+    background-size: contain;
+    box-shadow: none;
+    padding: 0;
+    z-index: 30;
+    transition: transform 0.2s, background 0.2s;
+}
+
+
+.overlay .tyear:hover {
+    transform: translate(-50%, -50%) scale(1.05);
+}
+
+.overlay .tyear:active {
+    transform: translate(-50%, -50%) scale(0.95);
+}
+
+.overlay .nyear:hover {
+    transform: translate(-50%, -50%) scale(1.05);
+}
+
+.overlay .nyear:active {
+    transform: translate(-50%, -50%) scale(0.95);
+}
+
+.overlay .extext {
+    top: 60%;
+    left: 20%;
+    transform: translate(-50%, -50%);
+    position: absolute;
+    width: 350px;
+    height: 1200px;
+    background: url('image/본문.png') no-repeat center center;
+    background-size: contain;
+    box-shadow: none;
+    padding: 0;
+    z-index: 10;
+}
+
+.overlay .year {
+    top: 90%;
+    left: 65%;
+    transform: translate(-50%, -50%);
+    position: absolute;
+    width: 350px;
+    height: 1200px;
+    background: url('image/한해.png') no-repeat center center;
+    background-size: contain;
+    box-shadow: none;
+    padding: 0;
+    z-index: 10;
+}
+
+.overlay .stitle {
+    top: 8%;
+    left: 22%;
+    transform: translate(-50%, -50%);
+    position: absolute;
+    width: 400px;
+    height: 1200px;
+    background: url('image/타이틀5.png') no-repeat center center;
+    background-size: contain;
+    box-shadow: none;
+    padding: 0;
+    z-index: 10;
+}
+
+.overlay .che {
+    top: -3.5%;
+    left: 47%;
+    transform: translate(-50%, -50%);
+    position: absolute;
+    width: 80px;
+    height: 200px;
+    background: url('image/살자1.png') no-repeat center center;
+    background-size: contain;
+    box-shadow: none;
+    padding: 0;
+    z-index: 5;
+}
+
+.overlay .cher {
+    top: -3%;
+    left: 60%;
+    transform: translate(-50%, -50%);
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: url('image/살자2.png') no-repeat center center;
+    background-size: contain;
+    box-shadow: none;
+    padding: 0;
+    z-index: 5;
+}
+
+@keyframes fallDown {
+    0% {
+        transform: translateY(-50%);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+.falling {
+    animation-name: fallDown;
+    animation-duration: 3s;
+    animation-fill-mode: forwards;
+}
+
+.falling:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.falling:nth-child(2) {
+    animation-delay: 0.5s;
+}
+
+
+
+/* --- Stats & Control Section (Right Panel) --- */
+#stats-control-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    width: 70%;
+    margin-bottom: 20px;
+    position: relative;
+    /* Fixed: Ensure it is above snapshot */
+    z-index: 50;
+    /* Fixed: High z-index */
+}
+
+#stats-control-section #player-name {
+    width: 30%;
+    /* Requested 30% width */
+    flex: none;
+    /* Disable flex growing to strictly follow width */
+    padding: 8px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-family: 'galmuri14.ttf', sans-serif;
+    font-size: 1rem;
+    text-align: center;
+}
+
+#stats-control-section #score-display {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #6ac4f0;
+    margin: 0;
+    white-space: nowrap;
+}
+
+#stats-control-section #record-btn {
+    padding: 8px 15px;
+    font-size: 1rem;
+    white-space: nowrap;
+}
+
+
+/* --- Plate Canvas --- */
+#plate-section {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    aspect-ratio: 1;
+    margin-bottom: 20px;
+}
+
+#plate-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+
+/* --- Restart Button (In End Screen) --- */
+
+#plate-snapshot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    /* Match plateCanvas size */
+    height: 600px;
+    z-index: 15;
+    /* Above canvas (10) */
+    pointer-events: none;
+    /* Let clicks pass through if needed, though mostly visual */
+    object-fit: contain;
+}
